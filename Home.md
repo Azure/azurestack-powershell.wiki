@@ -17,9 +17,8 @@ This contains the migration guides and general information docs
 
 ## Dev Setup
 ### Prerequisites
-1. Install NodeJs: https://nodejs.org/ (recommended v10, https://nodejs.org/download/release/v10.15.3/)
-    a. Please do make sure that you have the recommended version. The latest seems to have issues in generation
-2. install new autorest beta packge: 
+1. Install NodeJs: https://nodejs.org/ (recommended v14.17.0 plus, )
+2. install new autorest beta package: 
 ```
 npm install -g autorest 
 ```
