@@ -16,7 +16,7 @@ Please look at the [docs](https://github.com/Azure/azure-rest-api-specs/tree/mas
 
 ### Admin powershell generation
 
-Please look at the docs [here](https://github.com/Azure/azurestack-powershell/blob/master/docs/getting-started.md) to get started on the powershell generation
+Please look at the docs [here](https://github.com/Azure/azurestack-powershell/wiki/Getting-Started) to get started on the powershell generation
 
 ### FAQ
 
