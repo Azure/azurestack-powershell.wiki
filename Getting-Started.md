@@ -17,7 +17,7 @@ This contains the migration guides and general information docs
 
 ## Dev Setup
 ### Prerequisites
-1. Install NodeJs: https://nodejs.org/ (recommended v14.17.0 plus, )
+1. Install NodeJs: https://nodejs.org/ (recommended v14.17.0 plus )
 2. install new autorest beta package: 
 ```
 npm install -g autorest 
@@ -41,8 +41,14 @@ npm install -g dotnet-sdk-2.2
 3. All generated cmdlets will be inside 'exports' folder
 4. The module can be imported using the 'Azs.<ModuleName>.Admin.psd1' (e.g. Azs.Network.Admin.psd1) from the module directory
 
+### Manual validations
+without doing any customizations mentioned below, the generated cmdlets can be verified.
+The following are the needed versions of Az.Accounts and Az.Resources modules
+Az.Accounts - 2.2.8
+Az.Resources - 0.11.0
+
 ### Customizations:
-The docs for cusotmization can be found under https://github.com/Azure/autorest.powershell/tree/master/docs
+The docs for cusotmizations can be found under https://github.com/Azure/autorest.powershell/tree/master/docs
 * Input specs files: declare it inside the readme.md file in the azure-rest-api-specs  repo using input-file cmd
 e.g. 
 ``` yaml
