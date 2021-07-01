@@ -42,10 +42,33 @@ npm install -g dotnet-sdk-2.2
 4. The module can be imported using the 'Azs.<ModuleName>.Admin.psd1' (e.g. Azs.Network.Admin.psd1) from the module directory
 
 ### Manual validations
-without doing any customizations mentioned below, the generated cmdlets can be verified.
-The following are the needed versions of Az.Accounts and Az.Resources modules
-Az.Accounts - 2.2.8
-Az.Resources - 0.11.0
+Without doing any customizations mentioned below, the generated cmdlets can be verified.
+
+AzureStack One node environment is enough to validate the module manually<br>
+After doing .\build-module.ps1, Copy the entire folder contents to a one node azurestack environment. In the environment DVM/host, Install the following modules. These modules are needed in the development box as well when the recorded tests are played back.<br>
+
+The following are the needed versions of Az.Accounts and Az.Resources modules <br>
+Az.Accounts - 2.2.8 <br>
+Az.Resources - 0.11.0 <br>
+```
+Install-Module Az.Accounts -RequiredVersion 2.2.8
+Install-Module Az.Resources -RequiredVersion 0.11.0
+Import-Module Az.Accounts
+Import-Module Az.Resources
+```
+Import the newly generated module . Login to the azurestack environment with the following script and try the changed cmdlets for manual validation
+
+```
+# Assumption - BVTs are already run on the DVM
+[XML]$BVTSettings = Get-Content "C:\CloudDeployment\BVTs\BVTSettings.xml"
+function Get-Setting ([string]$parameter){
+    return ($BVTSettings.Settings.Setting | Where Name -eq $parameter).'#text'
+}
+Add-AzEnvironment -Name AzureStack -ARMEndpoint (Get-Setting "ARMEndpoint")
+$creds = New-Object PSCredential((Get-Setting "ServiceAdminUpn"), (ConvertTo-SecureString -String (Get-Setting "ServiceAdminPassword") -AsPlainText -Force))
+Login-AzAccount -Environment AzureStack -Tenant (Get-Setting "AADTenantID") -Credential $creds
+```
+
 
 ### Customizations:
 The docs for cusotmizations can be found under https://github.com/Azure/autorest.powershell/tree/master/docs
@@ -85,6 +108,6 @@ A simple example is to change the param type from String to SecureString, to ach
     4. Call the internal cmdlet with the updated PSBoundParameters https://github.com/azure/azurestack-powershell/blob/master/src/Azs.Backup.Admin/custom/Set-AzsBackupConfiguration.ps1
 
 ### Tests
-Pester tests are required to make sure that cmdlets are validated against a live AzureStack Hub environment. Also to make sure that the future changes are not breaking the cmdlets. We follow the record and playback framework used by the Azure Powershell team.
+The tests are written with Pester framework. Pester tests are required to make sure that cmdlets are validated against a live AzureStack Hub environment. Also to make sure that the future changes are not breaking the cmdlets. We follow the record and playback framework used by the Azure Powershell team.
 The docs for authoring the tests can be found at the following wiki
     https://github.com/Azure/azure-powershell/wiki/How-to-On-Board-New-RP-with-Azure-PowerShell-Generator#test
