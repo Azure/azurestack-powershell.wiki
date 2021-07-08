@@ -112,3 +112,24 @@ The tests are written with Pester framework. Pester tests are required to make s
 The docs for authoring the tests can be found at the following wiki
     https://github.com/Azure/azure-powershell/wiki/How-to-On-Board-New-RP-with-Azure-PowerShell-Generator#test
 > Note - Azure powershell team continuously improves/changes the steps needed for recording the tests frequently change
+
+*  Make sure each test file contains the below code to load env vars.
+```	
+$loadEnvPath = Join-Path $PSScriptRoot 'loadEnv.ps1'
+if (-Not (Test-Path -Path $loadEnvPath)) {
+    `$loadEnvPath = Join-Path $PSScriptRoot '..\loadEnv.ps1'
+}
+. ($loadEnvPath)
+```
+
+* From the test recordings, find the values for below variables and other required parameters that the test would require and add it to env.json under test folder, example:
+	{
+	    "Tenant": "01884692-6d96-44fa-8c58-11b4e90fef19",
+	    "SubscriptionId": "b64bc025-4ace-4ffa-844e-4473ded5c230",
+	    "ResourceGroup": "testrg",
+	    "Location": "redmond"
+}
+
+
+
+
