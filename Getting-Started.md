@@ -123,13 +123,13 @@ if (-Not (Test-Path -Path $loadEnvPath)) {
 ```
 
 * From the test recordings, find the values for below variables and other required parameters that the test would require and add it to env.json under test folder, example:
-	{
-	    "Tenant": "01884692-6d96-44fa-8c58-11b4e90fef19",
-	    "SubscriptionId": "b64bc025-4ace-4ffa-844e-4473ded5c230",
-	    "ResourceGroup": "testrg",
-	    "Location": "redmond"
+```
+{
+    "Tenant": "018xxx92-6d96-44fa-8c58-xxxx",
+    "SubscriptionId": "xxx-4ace-4ffa-844e-xxx",
+    "ResourceGroup": "testrg",
+    "Location": "redmond"
 }
-
-
+```
 
 
