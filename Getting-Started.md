@@ -111,3 +111,4 @@ A simple example is to change the param type from String to SecureString, to ach
 The tests are written with Pester framework. Pester tests are required to make sure that cmdlets are validated against a live AzureStack Hub environment. Also to make sure that the future changes are not breaking the cmdlets. We follow the record and playback framework used by the Azure Powershell team.
 The docs for authoring the tests can be found at the following wiki
     https://github.com/Azure/azure-powershell/wiki/How-to-On-Board-New-RP-with-Azure-PowerShell-Generator#test
+> Note - Azure powershell team continuously improves/changes the steps needed for recording the tests frequently change
