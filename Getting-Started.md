@@ -42,8 +42,36 @@ npm install -g dotnet-sdk-2.2
 3. All generated cmdlets will be inside 'exports' folder
 4. The module can be imported using the 'Azs.<ModuleName>.Admin.psd1' (e.g. Azs.Network.Admin.psd1) from the module directory
 
+### Manual validations
+Without doing any customizations mentioned below, the generated cmdlets can be verified.
+
+AzureStack One node environment is enough to validate the module manually<br>
+After doing .\build-module.ps1, Copy the entire folder contents to a one node azurestack environment. In the environment DVM/host, Install the following modules. These modules are needed in the development box as well when the recorded tests are played back.<br>
+
+The following are the needed versions of Az.Accounts and Az.Resources modules <br>
+Please make sure to uninstall the existing versions of azure powershell following the uninstall instructions at https://aka.ms/azspsh
+Az.Accounts - 2.2.8 <br>
+Az.Resources - 0.11.0 <br>
+```
+Install-Module Az.Accounts -RequiredVersion 2.2.8
+Install-Module Az.Resources -RequiredVersion 0.11.0
+Import-Module Az.Accounts
+Import-Module Az.Resources
+```
+Import the newly generated module . Login to the azurestack environment with the following script and try the changed cmdlets for manual validation
+
+```
+# Assumption - BVTs are already run on the DVM
+[XML]$BVTSettings = Get-Content "C:\CloudDeployment\BVTs\BVTSettings.xml"
+function Get-Setting ([string]$parameter){
+    return ($BVTSettings.Settings.Setting | Where Name -eq $parameter).'#text'
+}
+Add-AzEnvironment -Name AzureStack -ARMEndpoint (Get-Setting "ARMEndpoint")
+$creds = New-Object PSCredential((Get-Setting "ServiceAdminUpn"), (ConvertTo-SecureString -String (Get-Setting "ServiceAdminPassword") -AsPlainText -Force))
+Login-AzAccount -Environment AzureStack -Tenant (Get-Setting "AADTenantID") -Credential $creds
+
 ### Customizations:
-The docs for cusotmization can be found under https://github.com/Azure/autorest.powershell/tree/master/docs
+The docs for customization can be found under https://github.com/Azure/autorest.powershell/tree/master/docs
 * Input specs files: declare it inside the readme.md file in the azure-rest-api-specs  repo using input-file cmd
 e.g. 
 ``` yaml
