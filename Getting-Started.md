@@ -49,15 +49,19 @@ AzureStack One node environment is enough to validate the module manually<br>
 After doing .\build-module.ps1, Copy the entire folder contents to a one node azurestack environment. In the environment DVM/host, Install the following modules. These modules are needed in the development box as well when the recorded tests are played back.<br>
 
 The following are the needed versions of Az.Accounts and Az.Resources modules <br>
-Please make sure to uninstall the existing versions of azure powershell following the uninstall instructions at https://aka.ms/azspsh
 Az.Accounts - 2.2.8 <br>
 Az.Resources - 0.11.0 <br>
+Please make sure to uninstall the existing versions of azure powershell following the uninstall instructions at https://aka.ms/azspsh
+
 ```
 Install-Module Az.Accounts -RequiredVersion 2.2.8
 Install-Module Az.Resources -RequiredVersion 0.11.0
 Import-Module Az.Accounts
 Import-Module Az.Resources
+Enable-AzContextAutosave
 ```
+Enabling Context Autosave with Enable-AzContextAutosave is required for the Pester Tests
+
 Import the newly generated module . Login to the azurestack environment with the following script and try the changed cmdlets for manual validation
 
 ```
