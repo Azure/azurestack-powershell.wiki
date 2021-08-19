@@ -182,6 +182,9 @@ Describe "Tests" -Tags @('tag1', 'tag2') {
     }
 }
 ```
+### Examples and Docs
+Autorest generates examples folder and docs folder with templated contents.  The developer has to add examples with sample output for each cmdlet. <br>
+Run `generate-help.ps1` file , it will import the examples in to the files in the Docs folder. The docs folder need not be edited manually
 
 #### Official Autorest Documentation
 Pester tests are required to make sure that cmdlets are validated against a live azurestack environment. Also to make sure that the future changes are not breaking the cmdlets. We follow the record and playback framework used by the azure powershell team.
