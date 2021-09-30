@@ -14,6 +14,11 @@ Admin powershell is typically shipped within 2 weeks of the product update relea
 
 Please look at the [docs](https://github.com/Azure/azure-rest-api-specs/tree/master/documentation) at the azure-rest-api-spec for guidance on authoring Open API Specs
 
+### Open API spec Validation
+[CI validation](https://github.com/Azure/azure-rest-api-specs/blob/master/documentation/ci-fix.md) explains all the tools run as part of the Pull Request and how those tools can be run locally.
+
+The Open API spec review process is explained in the internal link [here](https://dev.azure.com/azure-sdk/internal/_wiki/wikis/internal.wiki/212/Swagger-PR-Review)
+
 ### Admin powershell generation
 
 Please look at the docs [here](https://github.com/Azure/azurestack-powershell/wiki/Getting-Started) to get started on the powershell generation
