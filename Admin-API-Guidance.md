@@ -12,9 +12,11 @@ Here is a recommended flow for developing an Admin API
 Admin powershell is typically shipped within 2 weeks of the product update release.
 ### Open API spec Authoring
 
-Please look at the [docs](https://github.com/Azure/azure-rest-api-specs/tree/master/documentation) at the azure-rest-api-spec for guidance on authoring Open API Specs
+Please look at the [docs](https://github.com/Azure/azure-rest-api-specs/tree/master/documentation) at the azure-rest-api-spec for guidance on authoring Open API Specs. When a new api version is created for the existing API, It is recommended to make two commits, one with the existing spec as such in the new folder and the second for the changes in the newer api version
+
 #### Common Mistakes
 - Use the types from [here](https://github.com/Azure/azure-rest-api-specs/blob/main/specification/common-types/resource-management/v3/types.json) for the common parameters like SubscriptionId, ApiVersionParameter, Resource, DefaultErrorResponse etc.
+
 
 ### Open API spec Validation
 [CI validation](https://github.com/Azure/azure-rest-api-specs/blob/master/documentation/ci-fix.md) explains all the tools run as part of the Pull Request and how those tools can be run locally.
