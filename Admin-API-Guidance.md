@@ -8,6 +8,7 @@ Here is a recommended flow for developing an Admin API
 - The PR is automatically reviewed by azure ARM team and SDK team for compliance
 - While the PR is in review, start developing the API. The PR could take more than a month to get it merged.
 - Start developing the Admin Powershell for the API from your fork. No need to wait until the Open API Spec PR is merged
+- Once the spec changes are checked in to main branch of the specs repo, DeployBVT runs will identify a API Consistency bug as the product changes are not in the Deploy build yet. If this issue happens and the product changes are going to take time to get checked in, suggest adding APIConsistency exclusions to avoid the bug https://msazure.visualstudio.com/DefaultCollection/One/_git/AzureUX-RpCop?path=/src/RpCop/RpCop/assets/EXCLUSIONS.md (internal link)
 
 Admin powershell is typically shipped within 2 weeks of the product update release.
 ### Open API spec Authoring
