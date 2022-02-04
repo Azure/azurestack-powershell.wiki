@@ -50,12 +50,12 @@ After doing .\build-module.ps1, Copy the entire folder contents to a one node az
 
 The following are the needed versions of Az.Accounts and Az.Resources modules <br>
 Az.Accounts - 2.2.8 <br>
-Az.Resources - 0.11.0 <br>
+Az.Resources - 0.12.0 <br>
 Please make sure to uninstall the existing versions of azure powershell following the uninstall instructions at https://aka.ms/azspsh
 
 ```
 Install-Module Az.Accounts -RequiredVersion 2.2.8
-Install-Module Az.Resources -RequiredVersion 0.11.0
+Install-Module Az.Resources -RequiredVersion 0.12.0
 Import-Module Az.Accounts
 Import-Module Az.Resources
 Enable-AzContextAutosave
