@@ -42,6 +42,15 @@ npm install -g dotnet-sdk-2.2
 3. All generated cmdlets will be inside 'exports' folder
 4. The module can be imported using the 'Azs.<ModuleName>.Admin.psd1' (e.g. Azs.Network.Admin.psd1) from the module directory
 
+### Generating PowerShell with local open API file
+The powershell generation could point to a local file path instead of the github repo path
+For example to generate Azs.Network.Admin module pointing to the local file path edit the [readme.md](https://github.com/Azure/azurestack-powershell/blob/dev/src/Azs.Network.Admin/readme.md) for the following lines
+```
+require:
+  - $(this-folder)/../readme.azurestack.md
+  - D:\github\azure-rest-api-specs\specification\azsadmin\resource-manager\network\readme.md
+```
+
 ### Manual validations
 Without doing any customizations mentioned below, the generated cmdlets can be verified.
 
