@@ -8,5 +8,7 @@
 *  Ensure Module dependency on Az.Accounts and Az.Resources
 *  Ensure every cmdlet of the module have associated Pester Tests
 *  Ensure that Examples and Docs are updated
+* Ensure that module version is updated for changes and also update the module version references under AzureStack module https://github.com/Azure/azurestack-powershell/blob/dev/src/AzureStack/
 *  Ensure that the [ChangeLog.md](https://github.com/Azure/azurestack-powershell/blob/dev/src/changelog.md) is updated
+
   
